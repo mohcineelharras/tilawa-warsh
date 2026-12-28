@@ -16,7 +16,9 @@ import torch
 import torch.nn as nn
 from onnxruntime.quantization import QuantType, quantize_dynamic
 
-from .alphabet import TILAWA_WARSH_V1_48_TOKENS, VOCAB_SIZE
+from .alphabet import TILAWA_WARSH_V1_48_TOKENS, VOCAB_SIZE, decode_phonemes
+from .audio_io import wav_to_fbank
+from .decode import greedy_decode_ids, phoneme_error_rate, transcribe_fbank_streaming
 from .eval_warsh import load_trained_model
 from .v6_stream_model import STREAMING_PAD
 
@@ -165,13 +167,93 @@ def export_warsh_v6_onnx(ckpt_path: Path, out_dir: Path, chunk: int = 16, left: 
     return manifest
 
 
+def transcribe_onnx_streaming(session: ort.InferenceSession, feats: np.ndarray, chunk: int = 16) -> str:
+    win_10 = chunk * 2 + STREAMING_PAD
+    stride_10 = chunk * 2
+    x = np.asarray(feats, dtype=np.float32)
+    if x.shape[0] < win_10:
+        pad = np.zeros((win_10 - x.shape[0], 80), dtype=np.float32)
+        x = np.concatenate([x, pad], axis=0)
+    states = {}
+    for inp in session.get_inputs():
+        if inp.name == "fbank":
+            continue
+        shape = [d if isinstance(d, int) else 1 for d in inp.shape]
+        dtype = np.float32 if "float" in (inp.type or "") else np.int64
+        states[inp.name] = np.zeros(shape, dtype=dtype)
+    chunks = []
+    t = 0
+    while t + win_10 <= x.shape[0]:
+        feeds = {"fbank": x[t : t + win_10][None, ...], **states}
+        outs = session.run(None, feeds)
+        chunks.append(outs[0][0])
+        out_names = [o.name for o in session.get_outputs()]
+        for name, value in zip(out_names, outs):
+            if name.startswith("state_out_"):
+                states["state_in_" + name.split("_")[-1]] = value
+        t += stride_10
+    if not chunks:
+        return ""
+    lp = np.concatenate(chunks, axis=0)
+    return decode_phonemes(greedy_decode_ids(lp), collapse_ctc=False)
+
+
+def verify_real_audio_parity(
+    ckpt_path: Path,
+    onnx_dir: Path,
+    wav_paths: list[Path],
+) -> Dict:
+    model = load_trained_model(ckpt_path)
+    sess_fp32 = ort.InferenceSession(str(onnx_dir / "tilawa-warsh-v1-fp32.onnx"), providers=["CPUExecutionProvider"])
+    sess_int8 = ort.InferenceSession(str(onnx_dir / "tilawa-warsh-v1-int8.onnx"), providers=["CPUExecutionProvider"])
+    rows = []
+    int8_audio_s = 0.0
+    int8_wall_s = 0.0
+    for wav in wav_paths:
+        feats = wav_to_fbank(wav)
+        audio_s = feats.shape[0] * 0.01
+        pt_hyp, _ = transcribe_fbank_streaming(model, feats)
+        fp32_hyp = transcribe_onnx_streaming(sess_fp32, feats)
+        t0 = time.perf_counter()
+        int8_hyp = transcribe_onnx_streaming(sess_int8, feats)
+        wall = time.perf_counter() - t0
+        int8_audio_s += audio_s
+        int8_wall_s += wall
+        rows.append(
+            {
+                "wav": str(wav),
+                "audio_s": round(audio_s, 3),
+                "pt_vs_fp32_per": phoneme_error_rate(pt_hyp, fp32_hyp) if pt_hyp else (0.0 if not fp32_hyp else 1.0),
+                "fp32_vs_int8_per": phoneme_error_rate(fp32_hyp, int8_hyp) if fp32_hyp else (0.0 if not int8_hyp else 1.0),
+                "pt_hyp": pt_hyp[:80],
+                "fp32_hyp": fp32_hyp[:80],
+                "int8_hyp": int8_hyp[:80],
+                "int8_rtf": wall / max(audio_s, 1e-6),
+            }
+        )
+    report = {
+        "clips": rows,
+        "mean_pt_vs_fp32_per": float(np.mean([r["pt_vs_fp32_per"] for r in rows])) if rows else None,
+        "mean_fp32_vs_int8_per": float(np.mean([r["fp32_vs_int8_per"] for r in rows])) if rows else None,
+        "int8_rtf_real_audio": (int8_wall_s / int8_audio_s) if int8_audio_s else None,
+        "int8_audio_s": int8_audio_s,
+        "int8_wall_s": int8_wall_s,
+    }
+    (onnx_dir / "real_audio_parity.json").write_text(json.dumps(report, indent=2, ensure_ascii=False), encoding="utf-8")
+    return report
+
+
 def main() -> None:
     p = argparse.ArgumentParser()
     p.add_argument("--ckpt", type=Path, required=True)
     p.add_argument("--out", type=Path, default=REPO_ROOT / "models")
+    p.add_argument("--parity-wav", type=Path, nargs="*", default=[])
     args = p.parse_args()
     manifest = export_warsh_v6_onnx(args.ckpt, args.out)
     print(json.dumps(manifest, indent=2, ensure_ascii=False))
+    if args.parity_wav:
+        report = verify_real_audio_parity(args.ckpt, args.out, list(args.parity_wav))
+        print(json.dumps(report, indent=2, ensure_ascii=False))
 
 
 if __name__ == "__main__":

@@ -27,6 +27,8 @@ Running a Hafs 'an 'Asim acoustic model on Moroccan / Maghrebi Warsh recitation 
 
 The production Warsh model is a warm-started Tilawa v6 Lite streaming Zipformer2 (23.35M params), not the CPU smoke Conformer. Tensor names match `@tilawa/core` 3.0; `stream_phonemes` is 48-class.
 
+EveryAyah numbering is reciter-specific: Ibrahim Al-Dosary and Yassin Al-Jazaery are Kufi-indexed, while Abdul Basit Warsh is Madani-II indexed, with Kufi splits retained in Ash-Shu'ara 26:210 and Al-Mulk 67:9.
+
 | Tensor | Name | Dtype | Shape | Notes |
 |---|---|---|---|---|
 | Input | `fbank` | `float32` | `[1, 45, 80]` | 16 kHz Kaldi log-Mel, 320 ms commit + 13-frame streaming pad |
@@ -64,6 +66,9 @@ python -m tilawa_warsh.finetune --hafs-ckpt /tmp/tilawa-v6-lite-fp32-2.pt --out 
 python -m tilawa_warsh.eval_warsh --ckpt runs/warsh-v1/best.pt --out runs/warsh-v1/eval.json
 python -m tilawa_warsh.export_v6_onnx --ckpt runs/warsh-v1/best.pt --out models
 ```
+
+Measured held-out results for the delivered checkpoint are in `EVAL_REPORT.md` and `MODEL_CARD.md`. The INT8 graph is `models/tilawa-warsh-v1-int8.onnx`.
+
 
 ## One-Command Modal GPU Training
 

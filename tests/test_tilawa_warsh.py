@@ -245,3 +245,21 @@ class TestTilawaV6WarshTransfer:
         payload = b"\x00" * 417 + b"\xff\xfb\x90\xc0" + b"\x00" * 200
         assert mod.looks_like_mp3(payload) is True
         assert mod.looks_like_mp3(b"<!DOCTYPE html>" + b"x" * 200) is False
+
+    def test_reciter_specific_everyayah_numbering(self) -> None:
+        from tilawa_warsh.audio_io import abdulbasit_file_ayah, clip_paths, clip_stem
+
+        cache = Path("/tmp/warsh-cache")
+        dosary = clip_paths(cache, "(Warsh) Ibrahim Al-Dosary", 1, 2, ayah_warsh=1)[1]
+        basit = clip_paths(cache, "(Warsh) Abdul Basit", 1, 2, ayah_warsh=1)[1]
+        assert dosary.name == "001002.wav"
+        assert basit.name == "001001.wav"
+        assert clip_stem("(Warsh) Abdul Basit", 2, 2, 1) == "002001"
+        assert abdulbasit_file_ayah(26, 209) == 209
+        assert abdulbasit_file_ayah(26, 210) is None
+        assert abdulbasit_file_ayah(26, 211) == 212
+        assert abdulbasit_file_ayah(26, 226) == 227
+        assert abdulbasit_file_ayah(67, 8) == 8
+        assert abdulbasit_file_ayah(67, 9) is None
+        assert abdulbasit_file_ayah(67, 11) == 10
+        assert abdulbasit_file_ayah(67, 31) == 30

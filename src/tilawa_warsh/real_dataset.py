@@ -68,7 +68,13 @@ class RealWarshAyahDataset(Dataset):
             if ref is None:
                 skipped["align"] += 1
                 continue
-            _, wav = clip_paths(self.cache_dir, row["reciter"], surah, int(row["ayah_kufi"]))
+            _, wav = clip_paths(
+                self.cache_dir,
+                row["reciter"],
+                surah,
+                int(row["ayah_kufi"]),
+                ayah_warsh=ayah_w,
+            )
             if not wav.exists():
                 skipped["missing"] += 1
                 continue

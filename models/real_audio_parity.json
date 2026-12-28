@@ -1,0 +1,59 @@
+{
+  "clips": [
+    {
+      "wav": "/workspace/audio_cache/wav/abdulbasit/001001.wav",
+      "audio_s": 5.49,
+      "pt_vs_fp32_per": 0.0,
+      "fp32_vs_int8_per": 0.0,
+      "pt_hyp": "aلحaمدuɫiلāهiʀaببiلعāلaمīنa",
+      "fp32_hyp": "aلحaمدuɫiلāهiʀaببiلعāلaمīنa",
+      "int8_hyp": "aلحaمدuɫiلāهiʀaببiلعāلaمīنa",
+      "int8_rtf": 0.03301287103844688
+    },
+    {
+      "wav": "/workspace/audio_cache/wav/abdulbasit/001003.wav",
+      "audio_s": 4.42,
+      "pt_vs_fp32_per": 0.0,
+      "fp32_vs_int8_per": 0.0,
+      "pt_hyp": "مaلiكiيaومiددīنi",
+      "fp32_hyp": "مaلiكiيaومiددīنi",
+      "int8_hyp": "مaلiكiيaومiددīنi",
+      "int8_rtf": 0.0313802341632221
+    },
+    {
+      "wav": "/workspace/audio_cache/wav/abdulbasit/002010.wav",
+      "audio_s": 13.85,
+      "pt_vs_fp32_per": 0.0,
+      "fp32_vs_int8_per": 0.0,
+      "pt_hyp": "وaءiذāقīلaلaهuملāتuفسiدūفīلaرضiقāلūءiننaمāنaحنuمuصلiحūنa",
+      "fp32_hyp": "وaءiذāقīلaلaهuملāتuفسiدūفīلaرضiقāلūءiننaمāنaحنuمuصلiحūنa",
+      "int8_hyp": "وaءiذāقīلaلaهuملāتuفسiدūفīلaرضiقāلūءiننaمāنaحنuمuصلiحūنa",
+      "int8_rtf": 0.03052394007209063
+    },
+    {
+      "wav": "/workspace/audio_cache/wav/jazaery/001002.wav",
+      "audio_s": 6.07,
+      "pt_vs_fp32_per": 0.0,
+      "fp32_vs_int8_per": 0.0,
+      "pt_hyp": "aaaلحaمدuɫiɫaهiʀaببiلعāلaمīنa",
+      "fp32_hyp": "aaaلحaمدuɫiɫaهiʀaببiلعāلaمīنa",
+      "int8_hyp": "aaaلحaمدuɫiɫaهiʀaببiلعāلaمīنa",
+      "int8_rtf": 0.034000420428623016
+    },
+    {
+      "wav": "/workspace/audio_cache/wav/dosary/112001.wav",
+      "audio_s": 3.6,
+      "pt_vs_fp32_per": 0.0,
+      "fp32_vs_int8_per": 0.0,
+      "pt_hyp": "قuلهuوaɫɫɫaهuءaحaدu",
+      "fp32_hyp": "قuلهuوaɫɫɫaهuءaحaدu",
+      "int8_hyp": "قuلهuوaɫɫɫaهuءaحaدu",
+      "int8_rtf": 0.03048281777814231
+    }
+  ],
+  "mean_pt_vs_fp32_per": 0.0,
+  "mean_fp32_vs_int8_per": 0.0,
+  "int8_rtf_real_audio": 0.0316727060425972,
+  "int8_audio_s": 33.43,
+  "int8_wall_s": 1.0588185630040243
+}

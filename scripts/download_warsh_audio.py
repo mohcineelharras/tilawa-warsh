@@ -123,7 +123,22 @@ def reciter_slug(name: str) -> str:
 
 
 def clip_stem(row: dict) -> str:
-    return f"{int(row['surah']):03d}{int(row['ayah_kufi']):03d}"
+    reciter = row["reciter"]
+    surah = int(row["surah"])
+    ayah_kufi = int(row["ayah_kufi"])
+    ayah_warsh = int(row.get("ayah_warsh") or ayah_kufi)
+    if reciter == "(Warsh) Abdul Basit":
+        # Abdul Basit EveryAyah Warsh is Madani-II numbered, with two Kufi splits.
+        if surah == 26:
+            file_ayah = ayah_warsh if ayah_warsh <= 209 else (None if ayah_warsh == 210 else ayah_warsh + 1)
+        elif surah == 67:
+            file_ayah = ayah_warsh if ayah_warsh <= 8 else (None if ayah_warsh in (9, 10) else ayah_warsh - 1)
+        else:
+            file_ayah = ayah_warsh
+        if file_ayah is None:
+            file_ayah = ayah_warsh
+        return f"{surah:03d}{int(file_ayah):03d}"
+    return f"{surah:03d}{ayah_kufi:03d}"
 
 
 def main() -> None:
@@ -148,6 +163,9 @@ def main() -> None:
     for row in rows:
         slug = reciter_slug(row["reciter"])
         stem = clip_stem(row)
+        if row["reciter"] == "(Warsh) Abdul Basit":
+            row = dict(row)
+            row["audio_url"] = "https://everyayah.com/data/warsh/warsh_Abdul_Basit_128kbps/" + f"{stem}.mp3"
         jobs.append((row, mp3_dir / slug / f"{stem}.mp3", wav_dir / slug / f"{stem}.wav"))
 
     ok = fail = 0

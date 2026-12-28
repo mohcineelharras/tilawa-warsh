@@ -6,6 +6,8 @@ __pycache__/
 dist/
 build/
 *.onnx
+!models/tilawa-warsh-v1-int8.onnx
+models/tilawa-warsh-v1-fp32.onnx
 *.pt
 *.pth
 /tmp/

@@ -10,7 +10,7 @@
     "huggingface_warsh_datasets_verified": 6,
     "estimated_clean_studio_hours_mp3quran_10_complete": "250-320 hours (25-32 h per complete Warsh mushaf x 10 complete reciters + ~60 h from 4 partial reciters)",
     "estimated_everyayah_hours_3_reciters": "75-95 hours (ayah-by-ayah pre-segmented, 6,236 Kufi-indexed MP3s per reciter)",
-    "critical_numbering_warning": "EveryAyah Warsh subfolders use KUFI 6,236 numbering (e.g. 002286.mp3 returns HTTP 200, 1,177,376 bytes), NOT Madani II 6,214 Warsh numbering. Must map through /workspace/qiraat-dataset/data/verse_numbering/ayah_alignment.json before aligning with warshData_v10.json."
+    "critical_numbering_warning": "EveryAyah Ibrahim Al-Dosary and Yassin Al-Jazaery Warsh folders use KUFI numbering (e.g. Dosary 002286.mp3 returns HTTP 200). EveryAyah Abdul Basit Warsh is Madani-II numbered (001001.mp3 is Warsh 1:1 Al-hamd; 002286.mp3 is HTTP 404; 002285.mp3 exists). Abdul Basit also keeps two Kufi splits: Ash-Shu'ara 026227.mp3 exists and 26:210 is split across 026210+026211; Al-Mulk has 30 files and 067009 merges Warsh 67:9+67:10. Map each reciter with its own scheme before aligning to warshData_v10.json."
   },
   "everyayah_reciters": [
     {
@@ -60,7 +60,7 @@
       "name": "(Warsh) Abdul Basit",
       "riwayah": "Warsh 'an Nafi'",
       "granularity": "ayah",
-      "numbering_scheme_verified": "kufi_6236",
+      "numbering_scheme_verified": "madani_ii_6214_with_kufi_splits_in_surah_26_and_67",
       "bitrate": "128kbps",
       "base_url": "https://everyayah.com/data/warsh/warsh_Abdul_Basit_128kbps/",
       "sample_urls_verified": [
