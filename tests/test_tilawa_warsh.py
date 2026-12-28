@@ -209,3 +209,57 @@ class TestEndToEndSmokeAndExport:
         assert data["dry_run"] is True
         assert data["spec"]["stage"] == "mvp"
         assert "modal run modal/warsh_student_train.py" in data["launch_commands"]["mvp"]
+
+
+class TestTilawaV6WarshTransfer:
+    def test_v6_lite_param_count_matches_hafs_release(self) -> None:
+        from tilawa_warsh.transfer import build_warsh_stream_model
+
+        model = build_warsh_stream_model()
+        params_m = model.param_count() / 1e6
+        assert 23.0 <= params_m <= 23.8
+        assert model.cfg.vocab_size == 48
+        assert model.head_stream_phonemes.out_features == 48
+
+    def test_hafs_v6_checkpoint_warm_start_if_present(self) -> None:
+        from tilawa_warsh.transfer import DEFAULT_HAFS_CKPT, build_warsh_stream_model, init_warsh_from_hafs_v6
+
+        if not DEFAULT_HAFS_CKPT.exists():
+            pytest.skip("Tilawa v6 Hafs checkpoint not downloaded in this environment")
+        model = build_warsh_stream_model()
+        loaded, partial = init_warsh_from_hafs_v6(model, DEFAULT_HAFS_CKPT)
+        assert loaded == 687
+        assert partial == 2
+        # Shared Hafs classes 0..44 must be copied; Warsh classes 45..47 stay independently initialized.
+        assert model.head_stream_phonemes.weight.shape == (48, 320)
+
+    def test_everyayah_leading_nul_mp3_header_is_accepted(self) -> None:
+        import importlib.util
+
+        spec = importlib.util.spec_from_file_location(
+            "download_warsh_audio", REPO_ROOT / "scripts" / "download_warsh_audio.py"
+        )
+        mod = importlib.util.module_from_spec(spec)
+        assert spec.loader is not None
+        spec.loader.exec_module(mod)
+        payload = b"\x00" * 417 + b"\xff\xfb\x90\xc0" + b"\x00" * 200
+        assert mod.looks_like_mp3(payload) is True
+        assert mod.looks_like_mp3(b"<!DOCTYPE html>" + b"x" * 200) is False
+
+    def test_reciter_specific_everyayah_numbering(self) -> None:
+        from tilawa_warsh.audio_io import abdulbasit_file_ayah, clip_paths, clip_stem
+
+        cache = Path("/tmp/warsh-cache")
+        dosary = clip_paths(cache, "(Warsh) Ibrahim Al-Dosary", 1, 2, ayah_warsh=1)[1]
+        basit = clip_paths(cache, "(Warsh) Abdul Basit", 1, 2, ayah_warsh=1)[1]
+        assert dosary.name == "001002.wav"
+        assert basit.name == "001001.wav"
+        assert clip_stem("(Warsh) Abdul Basit", 2, 2, 1) == "002001"
+        assert abdulbasit_file_ayah(26, 209) == 209
+        assert abdulbasit_file_ayah(26, 210) is None
+        assert abdulbasit_file_ayah(26, 211) == 212
+        assert abdulbasit_file_ayah(26, 226) == 227
+        assert abdulbasit_file_ayah(67, 8) == 8
+        assert abdulbasit_file_ayah(67, 9) is None
+        assert abdulbasit_file_ayah(67, 11) == 10
+        assert abdulbasit_file_ayah(67, 31) == 30

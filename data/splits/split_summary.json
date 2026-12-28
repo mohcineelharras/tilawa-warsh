@@ -1,0 +1,195 @@
+{
+  "numbering": {
+    "dosary": "EveryAyah Kufi filenames mapped to Madani-II via everyayah_warsh_mapped_manifest.jsonl",
+    "jazaery": "EveryAyah Kufi filenames mapped to Madani-II via everyayah_warsh_mapped_manifest.jsonl",
+    "abdulbasit": "EveryAyah Abdul Basit Warsh files are Madani-II numbered (001001 = Warsh 1:1). Exceptions verified by decode: Ash-Shu'ara 26:210 is split across 026210+026211; Al-Mulk 67:9+67:10 are merged in 067009. Those non-1:1 ayahs are excluded from the test split."
+  },
+  "splits": {
+    "train": "(Warsh) Ibrahim Al-Dosary",
+    "val": "(Warsh) Yassin Al-Jazaery",
+    "test": "(Warsh) Abdul Basit"
+  },
+  "kept": {
+    "train": 6176,
+    "val": 6176,
+    "test": 6211
+  },
+  "missing_wav": {},
+  "non_1to1_audio": {
+    "test": 3
+  },
+  "missing_ref": 0,
+  "kufi_ne_madani_mapped_records": 8409,
+  "hours": {
+    "train": 37.239,
+    "val": 28.112,
+    "test": 34.383
+  },
+  "alignment_adjustments_sample": [
+    {
+      "surah": 1,
+      "ayah_kufi": 2,
+      "ayah_warsh": 1,
+      "reciter": "(Warsh) Ibrahim Al-Dosary"
+    },
+    {
+      "surah": 1,
+      "ayah_kufi": 3,
+      "ayah_warsh": 2,
+      "reciter": "(Warsh) Ibrahim Al-Dosary"
+    },
+    {
+      "surah": 1,
+      "ayah_kufi": 4,
+      "ayah_warsh": 3,
+      "reciter": "(Warsh) Ibrahim Al-Dosary"
+    },
+    {
+      "surah": 1,
+      "ayah_kufi": 5,
+      "ayah_warsh": 4,
+      "reciter": "(Warsh) Ibrahim Al-Dosary"
+    },
+    {
+      "surah": 1,
+      "ayah_kufi": 6,
+      "ayah_warsh": 5,
+      "reciter": "(Warsh) Ibrahim Al-Dosary"
+    },
+    {
+      "surah": 2,
+      "ayah_kufi": 2,
+      "ayah_warsh": 1,
+      "reciter": "(Warsh) Ibrahim Al-Dosary"
+    },
+    {
+      "surah": 2,
+      "ayah_kufi": 3,
+      "ayah_warsh": 2,
+      "reciter": "(Warsh) Ibrahim Al-Dosary"
+    },
+    {
+      "surah": 2,
+      "ayah_kufi": 4,
+      "ayah_warsh": 3,
+      "reciter": "(Warsh) Ibrahim Al-Dosary"
+    },
+    {
+      "surah": 2,
+      "ayah_kufi": 5,
+      "ayah_warsh": 4,
+      "reciter": "(Warsh) Ibrahim Al-Dosary"
+    },
+    {
+      "surah": 2,
+      "ayah_kufi": 6,
+      "ayah_warsh": 5,
+      "reciter": "(Warsh) Ibrahim Al-Dosary"
+    },
+    {
+      "surah": 2,
+      "ayah_kufi": 7,
+      "ayah_warsh": 6,
+      "reciter": "(Warsh) Ibrahim Al-Dosary"
+    },
+    {
+      "surah": 2,
+      "ayah_kufi": 8,
+      "ayah_warsh": 7,
+      "reciter": "(Warsh) Ibrahim Al-Dosary"
+    },
+    {
+      "surah": 2,
+      "ayah_kufi": 9,
+      "ayah_warsh": 8,
+      "reciter": "(Warsh) Ibrahim Al-Dosary"
+    },
+    {
+      "surah": 2,
+      "ayah_kufi": 10,
+      "ayah_warsh": 9,
+      "reciter": "(Warsh) Ibrahim Al-Dosary"
+    },
+    {
+      "surah": 2,
+      "ayah_kufi": 11,
+      "ayah_warsh": 10,
+      "reciter": "(Warsh) Ibrahim Al-Dosary"
+    },
+    {
+      "surah": 2,
+      "ayah_kufi": 12,
+      "ayah_warsh": 11,
+      "reciter": "(Warsh) Ibrahim Al-Dosary"
+    },
+    {
+      "surah": 2,
+      "ayah_kufi": 13,
+      "ayah_warsh": 12,
+      "reciter": "(Warsh) Ibrahim Al-Dosary"
+    },
+    {
+      "surah": 2,
+      "ayah_kufi": 14,
+      "ayah_warsh": 13,
+      "reciter": "(Warsh) Ibrahim Al-Dosary"
+    },
+    {
+      "surah": 2,
+      "ayah_kufi": 15,
+      "ayah_warsh": 14,
+      "reciter": "(Warsh) Ibrahim Al-Dosary"
+    },
+    {
+      "surah": 2,
+      "ayah_kufi": 16,
+      "ayah_warsh": 15,
+      "reciter": "(Warsh) Ibrahim Al-Dosary"
+    },
+    {
+      "surah": 2,
+      "ayah_kufi": 17,
+      "ayah_warsh": 16,
+      "reciter": "(Warsh) Ibrahim Al-Dosary"
+    },
+    {
+      "surah": 2,
+      "ayah_kufi": 18,
+      "ayah_warsh": 17,
+      "reciter": "(Warsh) Ibrahim Al-Dosary"
+    },
+    {
+      "surah": 2,
+      "ayah_kufi": 19,
+      "ayah_warsh": 18,
+      "reciter": "(Warsh) Ibrahim Al-Dosary"
+    },
+    {
+      "surah": 2,
+      "ayah_kufi": 20,
+      "ayah_warsh": 19,
+      "reciter": "(Warsh) Ibrahim Al-Dosary"
+    },
+    {
+      "surah": 2,
+      "ayah_kufi": 21,
+      "ayah_warsh": 20,
+      "reciter": "(Warsh) Ibrahim Al-Dosary"
+    }
+  ],
+  "abdulbasit_boundary_skips": [
+    {
+      "surah": 26,
+      "ayah_warsh": 210
+    },
+    {
+      "surah": 67,
+      "ayah_warsh": 9
+    },
+    {
+      "surah": 67,
+      "ayah_warsh": 10
+    }
+  ],
+  "speaker_disjoint": true
+}

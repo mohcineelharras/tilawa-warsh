@@ -1,0 +1,39 @@
+{
+  "best_checkpoint_monitor_val_per": 0.0781611527390606,
+  "train_hours_le_30s": 19.753,
+  "train_utts_le_30s": 4822,
+  "train_wall_time_s": 28174.30930042267,
+  "val_offline": {
+    "utts": 352,
+    "per": 0.09523167809617995,
+    "token_error_rate": 0.08755038065382893,
+    "top1_ayah_accuracy": 0.9488636363636364,
+    "top5_ayah_accuracy": 0.9744318181818182
+  },
+  "test_offline": {
+    "utts": 339,
+    "per": 0.045292944716626475,
+    "token_error_rate": 0.0442425730419838,
+    "top1_ayah_accuracy": 0.9616519174041298,
+    "top5_ayah_accuracy": 0.9882005899705014
+  },
+  "test_int8_streaming": {
+    "utts": 80,
+    "per": 0.04991900874958976,
+    "top1_ayah_accuracy": 1.0,
+    "top5_ayah_accuracy": 1.0,
+    "rtf": 0.03145329664626196
+  },
+  "hafs_baseline_test": {
+    "utts": 174,
+    "per": 0.17949512693858266,
+    "top1_ayah_accuracy": 0.9540229885057471,
+    "top5_ayah_accuracy": 0.9827586206896551
+  },
+  "onnx": {
+    "fp32_bytes": 93255781,
+    "int8_bytes": 25730973,
+    "pt_vs_fp32_max_abs_diff": 7.62939453125e-06,
+    "stream_phonemes_shape": [1, 8, 48]
+  }
+}

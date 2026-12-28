@@ -23,12 +23,21 @@ Running a Hafs 'an 'Asim acoustic model on Moroccan / Maghrebi Warsh recitation 
 - **IDs `1..44`**: Exact `tilawa-hafs-v6-45` symbol table (`ءهعحغخقكجشيضلɫرʀنمتدطسزصثذظفبوŋɱaiuāīū§QTBJD`) — enabling direct 1-to-1 warm-start transfer from a Tilawa v6 Hafs checkpoint via `WarshCTCEncoder.init_from_hafs_45_head()`.
 - **IDs `45..47`**: Warsh-specific symbols `ɛ` (*taqlil*), `ē` (*imalah kubra*), `ʔ` (*tashil*).
 
-## ONNX Tensor Contract (`@tilawa/core` Compatible)
+## ONNX Tensor Contract (`@tilawa/core` v6 streaming graph)
+
+The production Warsh model is a warm-started Tilawa v6 Lite streaming Zipformer2 (23.35M params), not the CPU smoke Conformer. Tensor names match `@tilawa/core` 3.0; `stream_phonemes` is 48-class.
+
+EveryAyah numbering is reciter-specific: Ibrahim Al-Dosary and Yassin Al-Jazaery are Kufi-indexed, while Abdul Basit Warsh is Madani-II indexed, with Kufi splits retained in Ash-Shu'ara 26:210 and Al-Mulk 67:9.
 
 | Tensor | Name | Dtype | Shape | Notes |
 |---|---|---|---|---|
-| Input | `audio_features` | `float32` | `[batch, time_10ms, 80]` | 16 kHz Kaldi log-Mel fbank (25 ms Povey window, 10 ms hop, 0.97 pre-emphasis, `high_freq=-400`) |
-| Output | `log_probs` | `float32` | `[batch, time_40ms, 48]` | 4x causal subsampling, log-softmax over `tilawa-warsh-v1-48` |
+| Input | `fbank` | `float32` | `[1, 45, 80]` | 16 kHz Kaldi log-Mel, 320 ms commit + 13-frame streaming pad |
+| Input | `state_in_0` … `state_in_79` | mixed | Zipformer2 caches | Same layout as `tilawa-v6-lite-int8@2` |
+| Output | `stream_phonemes` | `float32` | `[1, 8, 48]` | 40 ms log-softmax over `tilawa-warsh-v1-48` |
+| Output | `vad_probs` / `prosody_holds` / `signal_quality` | `float32` | v6 heads | Copied from the Hafs v6 encoder |
+| Output | `state_out_0` … `state_out_79` | mixed | updated caches | Recurrent streaming state |
+
+Stock `@tilawa/core` 3.0 still hard-codes the Hafs 45-token inventory, so loading this graph requires a Warsh inventory/reference update in the SDK.
 
 ## Quickstart (CPU — Zero GPU Required)
 
@@ -48,7 +57,18 @@ python -m tilawa_warsh.export_onnx --ckpt /tmp/warsh-smoke/ckpt.pt --out /tmp/wa
 
 # 4. Run full test suite (alphabet, canonical Warsh phonology, 6,214-ayah index, fbank, causality, ONNX parity)
 pytest -v
+
+# 5. Real Warsh fine-tune from the public Tilawa v6 Hafs checkpoint
+curl -L -o /tmp/tilawa-v6-lite-fp32-2.pt https://github.com/yazinsai/tilawa/releases/download/models-v6-checkpoints/tilawa-v6-lite-fp32-2.pt
+python scripts/download_warsh_audio.py --out audio_cache
+python scripts/build_warsh_splits.py
+python -m tilawa_warsh.finetune --hafs-ckpt /tmp/tilawa-v6-lite-fp32-2.pt --out runs/warsh-v1
+python -m tilawa_warsh.eval_warsh --ckpt runs/warsh-v1/best.pt --out runs/warsh-v1/eval.json
+python -m tilawa_warsh.export_v6_onnx --ckpt runs/warsh-v1/best.pt --out models
 ```
+
+Measured held-out results for the delivered checkpoint are in `EVAL_REPORT.md` and `MODEL_CARD.md`. The INT8 graph is `models/tilawa-warsh-v1-int8.onnx`.
+
 
 ## One-Command Modal GPU Training
 
