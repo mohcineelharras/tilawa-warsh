@@ -209,3 +209,39 @@ class TestEndToEndSmokeAndExport:
         assert data["dry_run"] is True
         assert data["spec"]["stage"] == "mvp"
         assert "modal run modal/warsh_student_train.py" in data["launch_commands"]["mvp"]
+
+
+class TestTilawaV6WarshTransfer:
+    def test_v6_lite_param_count_matches_hafs_release(self) -> None:
+        from tilawa_warsh.transfer import build_warsh_stream_model
+
+        model = build_warsh_stream_model()
+        params_m = model.param_count() / 1e6
+        assert 23.0 <= params_m <= 23.8
+        assert model.cfg.vocab_size == 48
+        assert model.head_stream_phonemes.out_features == 48
+
+    def test_hafs_v6_checkpoint_warm_start_if_present(self) -> None:
+        from tilawa_warsh.transfer import DEFAULT_HAFS_CKPT, build_warsh_stream_model, init_warsh_from_hafs_v6
+
+        if not DEFAULT_HAFS_CKPT.exists():
+            pytest.skip("Tilawa v6 Hafs checkpoint not downloaded in this environment")
+        model = build_warsh_stream_model()
+        loaded, partial = init_warsh_from_hafs_v6(model, DEFAULT_HAFS_CKPT)
+        assert loaded == 687
+        assert partial == 2
+        # Shared Hafs classes 0..44 must be copied; Warsh classes 45..47 stay independently initialized.
+        assert model.head_stream_phonemes.weight.shape == (48, 320)
+
+    def test_everyayah_leading_nul_mp3_header_is_accepted(self) -> None:
+        import importlib.util
+
+        spec = importlib.util.spec_from_file_location(
+            "download_warsh_audio", REPO_ROOT / "scripts" / "download_warsh_audio.py"
+        )
+        mod = importlib.util.module_from_spec(spec)
+        assert spec.loader is not None
+        spec.loader.exec_module(mod)
+        payload = b"\x00" * 417 + b"\xff\xfb\x90\xc0" + b"\x00" * 200
+        assert mod.looks_like_mp3(payload) is True
+        assert mod.looks_like_mp3(b"<!DOCTYPE html>" + b"x" * 200) is False
