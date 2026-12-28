@@ -1,0 +1,28 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test-and-smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install CPU dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install --index-url https://download.pytorch.org/whl/cpu --extra-index-url https://pypi.org/simple torch numpy onnx onnxruntime pytest
+          pip install -e . --no-deps
+      - name: Run unit & integration tests
+        run: pytest -v
+      - name: Run CPU local-smoke training + INT8 ONNX export
+        run: |
+          python -m tilawa_warsh.train --local-smoke --out /tmp/ci-warsh-smoke
+          python -m tilawa_warsh.export_onnx --ckpt /tmp/ci-warsh-smoke/ckpt.pt --out /tmp/ci-warsh-smoke/onnx
+          python modal/warsh_student_train.py --dry-run

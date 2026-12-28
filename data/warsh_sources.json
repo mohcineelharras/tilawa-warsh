@@ -1,0 +1,289 @@
+{
+  "schema_version": "1.0.0",
+  "verified_at_utc": "2026-12-27T22:20:00Z",
+  "verification_note": "All URLs, HTTP 200 status codes, content-lengths, reciter catalogs, and Hugging Face dataset-server row counts were live-verified on 2026-12-27.",
+  "summary": {
+    "everyayah_ayah_aligned_reciters": 3,
+    "mp3quran_warsh_reciters_total": 14,
+    "mp3quran_complete_114_surah_mushafs": 10,
+    "mp3quran_partial_mushafs": 4,
+    "huggingface_warsh_datasets_verified": 6,
+    "estimated_clean_studio_hours_mp3quran_10_complete": "250-320 hours (25-32 h per complete Warsh mushaf x 10 complete reciters + ~60 h from 4 partial reciters)",
+    "estimated_everyayah_hours_3_reciters": "75-95 hours (ayah-by-ayah pre-segmented, 6,236 Kufi-indexed MP3s per reciter)",
+    "critical_numbering_warning": "EveryAyah Warsh subfolders use KUFI 6,236 numbering (e.g. 002286.mp3 returns HTTP 200, 1,177,376 bytes), NOT Madani II 6,214 Warsh numbering. Must map through /workspace/qiraat-dataset/data/verse_numbering/ayah_alignment.json before aligning with warshData_v10.json."
+  },
+  "everyayah_reciters": [
+    {
+      "id": "everyayah_60",
+      "name": "(Warsh) Ibrahim Al-Dosary",
+      "riwayah": "Warsh 'an Nafi'",
+      "granularity": "ayah",
+      "numbering_scheme_verified": "kufi_6236",
+      "bitrate": "128kbps",
+      "base_url": "https://everyayah.com/data/warsh/warsh_ibrahim_aldosary_128kbps/",
+      "sample_urls_verified": [
+        {
+          "url": "https://everyayah.com/data/warsh/warsh_ibrahim_aldosary_128kbps/001001.mp3",
+          "http_status": 200,
+          "content_type": "audio/mpeg",
+          "bytes": 105324
+        },
+        {
+          "url": "https://everyayah.com/data/warsh/warsh_ibrahim_aldosary_128kbps/002286.mp3",
+          "http_status": 200,
+          "content_type": "audio/mpeg",
+          "bytes": 1177376
+        }
+      ],
+      "license_note": "Public non-commercial Quran recitation distribution via EveryAyah.com; verify reciter-specific redistribution terms before publishing raw audio weights/clips."
+    },
+    {
+      "id": "everyayah_61",
+      "name": "(Warsh) Yassin Al-Jazaery",
+      "riwayah": "Warsh 'an Nafi'",
+      "granularity": "ayah",
+      "numbering_scheme_verified": "kufi_6236",
+      "bitrate": "64kbps",
+      "base_url": "https://everyayah.com/data/warsh/warsh_yassin_al_jazaery_64kbps/",
+      "sample_urls_verified": [
+        {
+          "url": "https://everyayah.com/data/warsh/warsh_yassin_al_jazaery_64kbps/001001.mp3",
+          "http_status": 200,
+          "content_type": "audio/mpeg",
+          "bytes": 84890
+        }
+      ],
+      "license_note": "Public non-commercial Quran recitation distribution via EveryAyah.com."
+    },
+    {
+      "id": "everyayah_62",
+      "name": "(Warsh) Abdul Basit",
+      "riwayah": "Warsh 'an Nafi'",
+      "granularity": "ayah",
+      "numbering_scheme_verified": "kufi_6236",
+      "bitrate": "128kbps",
+      "base_url": "https://everyayah.com/data/warsh/warsh_Abdul_Basit_128kbps/",
+      "sample_urls_verified": [
+        {
+          "url": "https://everyayah.com/data/warsh/warsh_Abdul_Basit_128kbps/001001.mp3",
+          "http_status": 200,
+          "content_type": "audio/mpeg",
+          "bytes": 88318
+        }
+      ],
+      "license_note": "Public non-commercial Quran recitation distribution via EveryAyah.com."
+    }
+  ],
+  "mp3quran_reciters_rewaya_2": [
+    {
+      "mp3quran_id": 118,
+      "name": "Mahmoud Khalil Al-Hussary",
+      "surah_total": 114,
+      "server": "https://cdn.mp3quran.net/audio/mahmoud-husary/r3/",
+      "sample_002_mp3": {
+        "http_status": 200,
+        "bytes": 99486582
+      }
+    },
+    {
+      "mp3quran_id": 80,
+      "name": "Omar Al-Qazabri",
+      "surah_total": 114,
+      "server": "https://cdn.mp3quran.net/audio/omar-kazabri/r1/",
+      "sample_002_mp3": {
+        "http_status": 200,
+        "bytes": 147277047
+      }
+    },
+    {
+      "mp3quran_id": 16,
+      "name": "Aloyoon Al-Koshi",
+      "surah_total": 114,
+      "server": "https://cdn.mp3quran.net/audio/laayoun-kouchi/r1/",
+      "sample_002_mp3": {
+        "http_status": 200,
+        "bytes": 123616066
+      }
+    },
+    {
+      "mp3quran_id": 27,
+      "name": "Rachid Belalya",
+      "surah_total": 114,
+      "server": "https://cdn.mp3quran.net/audio/rachid-belalia/r1/",
+      "sample_002_mp3": {
+        "http_status": 200,
+        "bytes": 73190003
+      }
+    },
+    {
+      "mp3quran_id": 21204,
+      "name": "Mustapha Gharbi",
+      "surah_total": 114,
+      "server": "https://cdn.mp3quran.net/audio/mustapha-gharbi/r1/",
+      "sample_002_mp3": {
+        "http_status": 200,
+        "bytes": 143528602
+      }
+    },
+    {
+      "mp3quran_id": 51,
+      "name": "Abdulbasit Abdulsamad",
+      "surah_total": 114,
+      "server": "https://cdn.mp3quran.net/audio/abdulbasit-abdulsamad/r2/"
+    },
+    {
+      "mp3quran_id": 14,
+      "name": "Al-Qaria Yassen",
+      "surah_total": 114,
+      "server": "https://cdn.mp3quran.net/audio/yassen-jazairi/r1/"
+    },
+    {
+      "mp3quran_id": 178,
+      "name": "Ibrahim Aldosari",
+      "surah_total": 114,
+      "server": "https://cdn.mp3quran.net/audio/ibrahim-dosari/r1/"
+    },
+    {
+      "mp3quran_id": 21199,
+      "name": "Abdelmoujib Benkirane",
+      "surah_total": 114,
+      "server": "https://cdn.mp3quran.net/audio/abdelmoujib-benkirane/r1/"
+    },
+    {
+      "mp3quran_id": 134,
+      "name": "Mohammad Saayed",
+      "surah_total": 114,
+      "server": "https://cdn.mp3quran.net/audio/muhammad-saayed/r1/"
+    },
+    {
+      "mp3quran_id": 305,
+      "name": "Hicham Lharraz",
+      "surah_total": 113,
+      "server": "https://cdn.mp3quran.net/audio/hicham-lharraz/r1/"
+    },
+    {
+      "mp3quran_id": 264,
+      "name": "Younes Souilass",
+      "surah_total": 65,
+      "server": "https://cdn.mp3quran.net/audio/younes-souilass/r1/"
+    },
+    {
+      "mp3quran_id": 26,
+      "name": "Rasheed Ifrad",
+      "surah_total": 47,
+      "server": "https://cdn.mp3quran.net/audio/rachid-ifrad/r1/"
+    },
+    {
+      "mp3quran_id": 307,
+      "name": "Abdelaziz sheim",
+      "surah_total": 16,
+      "server": "https://cdn.mp3quran.net/audio/abdelaziz-sheim/r1/"
+    }
+  ],
+  "huggingface_warsh_datasets": [
+    {
+      "repo_id": "MoneerProject/warsh_quran_audio_dataset_everyAyahv2",
+      "url": "https://huggingface.co/datasets/MoneerProject/warsh_quran_audio_dataset_everyAyahv2",
+      "gated": false,
+      "license": "unspecified",
+      "num_examples": 16301,
+      "dataset_bytes": 14903693113,
+      "features": [
+        "audio",
+        "Ayah",
+        "text"
+      ]
+    },
+    {
+      "repo_id": "benhadjermed/warsh_quran_aligned",
+      "url": "https://huggingface.co/datasets/benhadjermed/warsh_quran_aligned",
+      "gated": false,
+      "license": "unspecified",
+      "num_examples": 13024,
+      "dataset_bytes": 22550935965,
+      "features": [
+        "audio",
+        "surah",
+        "ayah_number",
+        "text",
+        "duration"
+      ]
+    },
+    {
+      "repo_id": "MoneerProject/warsh_quran_audio_train",
+      "url": "https://huggingface.co/datasets/MoneerProject/warsh_quran_audio_train",
+      "gated": false,
+      "license": "unspecified",
+      "num_examples": 13024,
+      "dataset_bytes": 22513965601,
+      "features": [
+        "audio",
+        "Ayah",
+        "text"
+      ]
+    },
+    {
+      "repo_id": "benhadjermed/warsh-quran-multi-reciter",
+      "url": "https://huggingface.co/datasets/benhadjermed/warsh-quran-multi-reciter",
+      "gated": false,
+      "license": "unspecified",
+      "num_examples": 12472,
+      "dataset_bytes": 2846049971,
+      "features": [
+        "audio",
+        "text",
+        "surah",
+        "ayah",
+        "reciter"
+      ]
+    },
+    {
+      "repo_id": "moukal/warsh-recitation-dataset",
+      "url": "https://huggingface.co/datasets/moukal/warsh-recitation-dataset",
+      "gated": false,
+      "license": "mit",
+      "num_examples": 941,
+      "dataset_bytes": 414291350,
+      "features": [
+        "audio",
+        "text_voweled",
+        "text",
+        "surah_number",
+        "ayah_number",
+        "reciter",
+        "qiraah"
+      ]
+    },
+    {
+      "repo_id": "MoneerProject/warsh_quran_audio_eval_test-v2",
+      "url": "https://huggingface.co/datasets/MoneerProject/warsh_quran_audio_eval_test-v2",
+      "gated": false,
+      "license": "unspecified",
+      "num_examples": 828,
+      "dataset_bytes": 545331257,
+      "features": [
+        "audio",
+        "text"
+      ]
+    }
+  ],
+  "augmentation_and_text_sources": [
+    {
+      "name": "KFGQPC Warsh v10 (Official Madani II 6,214 ayahs)",
+      "local_path": "/workspace/adilla/library/quran-warsh/warshData_v10.json",
+      "ayah_count": 6214
+    },
+    {
+      "name": "Open-Source Ten Qira'at & Classical Verse Numbering Dataset",
+      "local_path": "/workspace/qiraat-dataset/",
+      "warsh_vs_hafs_differences": 889,
+      "kufi_to_madani2_alignment_rows": 6236
+    },
+    {
+      "name": "OpenSLR-28 (RIRS_NOISES — Room Impulse Responses & Point-Source Noise)",
+      "url": "https://www.openslr.org/28/",
+      "license": "Apache-2.0",
+      "purpose": "Phone/room acoustic degradation matching Tilawa v6's own augmentation recipe"
+    }
+  ]
+}
